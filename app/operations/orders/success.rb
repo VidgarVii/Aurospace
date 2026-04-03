@@ -33,6 +33,7 @@ module Orders
         order: order,
         amount: amount,
         transaction_type: TRANSACTION_TYPES,
+        description: "Order ##{order.id} success"
         )
     end
   end

@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_03_091147) do
   create_table "transactions", force: :cascade do |t|
     t.decimal "amount", precision: 10, scale: 2, null: false
     t.datetime "created_at", null: false
+    t.string "description", null: false
     t.bigint "order_id", null: false
     t.bigint "payment_account_id", null: false
     t.integer "transaction_type", null: false

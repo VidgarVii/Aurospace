@@ -8,7 +8,6 @@ class Order < ApplicationRecord
 
   belongs_to :user
 
-  # has_many :payment_accounts, dependent: :destroy
   has_many :transactions, dependent: :destroy
 
   validates :total_amount, presence: true, numericality: { greater_than: 0 }
