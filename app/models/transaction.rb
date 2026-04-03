@@ -5,4 +5,7 @@ class Transaction < ApplicationRecord
 
   belongs_to :order
   belongs_to :payment_account
+
+  validates :description, presence: true
+  validates :amount, presence: true, numericality: { greater_than: 0 }
 end

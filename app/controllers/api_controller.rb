@@ -3,7 +3,14 @@
 class ApiController < ActionController::API
   include Dry::Monads::Result::Mixin
 
+  # validates user token
+
   private
+
+  # заглушка
+  def current_user
+    @current_user ||= User.last
+  end
 
   def render_result(result, adapter: :json, **serializer_options)
     case result
