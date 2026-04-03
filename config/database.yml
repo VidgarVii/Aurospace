@@ -5,8 +5,8 @@ basedefault: &default
   sslmode: <%= ENV['POSTGRES_SSLMODE'] || "prefer"  %>
   host: <%= ENV['POSTGRES_HOST']  %>
   port: <%= ENV['POSTGRES_APPLICATION_PORT'] || "5432" %>
-  username: <%= ENV['POSTGRES_APPLICATION_USER'] %>
-  password: <%= ENV['POSTGRES_APPLICATION_PASSWORD'] %>
+  username: <%= ENV['POSTGRES_USER'] %>
+  password: <%= ENV['POSTGRES_PASSWORD'] %>
 
 development:
   <<: *default

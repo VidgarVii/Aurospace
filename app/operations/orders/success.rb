@@ -26,15 +26,18 @@ module Orders
     private
 
     def update_balance!
-      amount = payment_account.balance -= order.total_amount
-      payment_account.save!
+      payment_account.with_lock('FOR UPDATE') do
+        amount = payment_account.balance -= order.total_amount
 
-      payment_account.transactions.create!(
-        order: order,
-        amount: amount,
-        transaction_type: TRANSACTION_TYPES,
-        description: "Order ##{order.id} success"
+        payment_account.save!
+
+        payment_account.transactions.create!(
+          order: order,
+          amount: amount,
+          transaction_type: TRANSACTION_TYPES,
+          description: "Order ##{order.id} success"
         )
+      end
     end
   end
 end

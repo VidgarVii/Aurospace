@@ -26,15 +26,18 @@ module Orders
 
     def update_balance!
       payment_account = transaction.payment_account
-      amount = payment_account.balance += order.total_amount
-      payment_account.save!
 
-      payment_account.transactions.create!(
-        order: order,
-        amount: amount,
-        transaction_type: TRANSACTION_TYPES,
-        description: "Refund for order #{order.id}"
+      payment_account.with_lock('FOR UPDATE') do
+        amount = payment_account.balance += order.total_amount
+        payment_account.save!
+
+        payment_account.transactions.create!(
+          order: order,
+          amount: amount,
+          transaction_type: TRANSACTION_TYPES,
+          description: "Refund for order #{order.id}"
         )
-    end
+      end
+      end
   end
 end
