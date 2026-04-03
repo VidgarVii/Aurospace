@@ -17,8 +17,6 @@ describe Users::Builder do
           .to change(User, :count).by(1)
           .and change(PaymentAccount, :count).by(1)
       end
-
-      it 'check payment account user_id'
     end
 
     context 'when user exist' do
